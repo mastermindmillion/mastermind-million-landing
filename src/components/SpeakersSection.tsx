@@ -20,15 +20,17 @@ const speakers: Speaker[] = [
     name: "Mateus Zaiatz",
     initials: "MZ",
     photo: "/speakers/mateus-zaiatz.jpg",
-    topic: "VSL (evergreen)",
+    topic: "VSL (Evergreen)",
     detail:
-      "La anatomía del embudo de VSL más escalado de Brasil (y cómo implementarlo en Latam)",
+      "Cómo funciona el embudo de VSL más escalado de Brasil (y cómo implementarlo en habla hispana)",
   },
   {
     name: "Coral Mujaes",
     initials: "CM",
     photo: "/speakers/coral-mujaes.jpeg",
-    topic: "Tema por confirmar",
+    topic: "Aprendizajes de 2026",
+    detail:
+      "Los aprendizajes de 2026 que me permitieron hacer lanzamientos de 2M USD",
   },
   {
     name: "Miguel Alvira",
@@ -45,6 +47,13 @@ const speakers: Speaker[] = [
     detail: "Cómo usar IA para aumentar tu ganancia y productividad",
   },
   {
+    name: "Gislene Isquierdo",
+    initials: "GI",
+    photo: "/speakers/gislene-isquierdo.jpg",
+    topic: "Pitch de ventas",
+    detail: "Pitch de ventas de alta conversión",
+  },
+  {
     name: "Pancho Faraggi",
     initials: "PF",
     photo: "/speakers/pancho-faraggi.jpg",
@@ -58,7 +67,7 @@ const speakers: Speaker[] = [
     initials: "VL",
     photo: "/speakers/viny-loureiro.webp",
     focus: "50% 20%",
-    topic: "Por confirmar",
+    topic: "Ecosistema de productos y embudos",
   },
   {
     name: "Lau Camacho y Kim Garcia",

@@ -9,7 +9,7 @@ import ApplyButton from "./ApplyButton";
 const faqs = [
   {
     q: "¿Quién puede asistir?",
-    a: "Personas invitadas por un miembro Million, con +$1M USD facturados. Aplica y el equipo revisará tu perfil.",
+    a: "Personas invitadas por un miembro Million. Aplica y el equipo revisará tu perfil.",
   },
   {
     q: "¿Dónde es el evento?",
