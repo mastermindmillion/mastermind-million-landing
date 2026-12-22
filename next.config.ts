@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
         source: "/generales",
         destination: "/invitacion-generales.html",
       },
+      {
+        source: "/bastidores-aplicacion",
+        destination: "/bastidores-aplicacion.html",
+      },
     ];
   },
 };

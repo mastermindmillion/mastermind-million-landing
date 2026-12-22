@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplica | Bastidores de un lanzamiento con Daniel Habif</title>
+<meta name="description" content="Solicita tu lugar para asistir presencialmente al lanzamiento de Daniel Habif. CDMX · 18, 19 y 20 de enero de 2027.">
+<link rel="icon" href="/bastidores/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
+<style>
+:root{--black:#000;--soft:#0a0a0a;--gold:#d4a362;--gold-deep:#b17f40;--gold-light:#e8d9ae;--white:#f5f5f3;--muted:#a3a39e;--line:rgba(212,163,98,.3);
+  --head:Poppins,Arial,sans-serif;--body:Montserrat,Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,fieldset{margin:0;padding:0;border:0}
+h1,h2{font-family:var(--head);text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+h2:focus,h1:focus{outline:none}
+
+/* Fondo */
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.bg .photo{position:absolute;inset:0 0 0 42%;background:url(/bastidores/aplicacion-hero.jpg) 100% 50%/cover;transition:opacity .6s}
+.bg .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,transparent 45%),linear-gradient(0deg,#000,transparent 30%)}
+.bg .glow{position:absolute;left:-160px;top:33%;width:480px;height:480px;border-radius:50%;background:rgba(212,163,98,.1);filter:blur(140px)}
+body.asking .bg .photo{opacity:.13}
+
+main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:64px 24px}
+.view{width:100%;max-width:560px;margin:0 auto;animation:in .4s ease-out}
+.view.welcome{max-width:1152px}
+.welcome>div{max-width:540px}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--gold-light);font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--gold)}
+h1{margin-top:22px;font-size:clamp(30px,5vw,48px);font-weight:600;line-height:1.2}
+.gold{background:linear-gradient(90deg,#d4a362,#ecd9a8 55%,#d4a362);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{margin-top:20px;color:#d2d2cd}
+.facts{list-style:none;margin-top:24px;display:grid;gap:12px}
+.facts li{display:flex;gap:12px;font-size:15px;line-height:1.5}
+.facts svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--gold)}
+.start{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.note{color:var(--muted);font-size:14px}
+
+.btn{border:0;border-radius:99px;padding:15px 34px;color:#000;font:600 14px/1.4 var(--head);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-block;
+  background:linear-gradient(110deg,var(--gold-deep),var(--gold) 25%,var(--gold-light) 50%,var(--gold) 75%,var(--gold-deep)) 0/200%;animation:shimmer 3s linear infinite;box-shadow:0 0 30px rgba(212,163,98,.25);transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+
+/* Preguntas */
+.top{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);font-size:18px}
+.back:hover{background:rgba(212,163,98,.1)}
+.prog{flex:1}
+.bar{height:4px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(135deg,#b17f40,#d4a362 45%,#e8d9ae 70%,#d4a362)}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta span{white-space:nowrap}
+.meta b{color:var(--gold);font-weight:600}
+h2{font-size:clamp(22px,4.4vw,29px);font-weight:500;line-height:1.35}
+.help{margin-top:12px;color:var(--muted);font-size:15px}
+.field{margin-top:30px}
+.line{width:100%;min-width:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0 12px;font-size:18px}
+.line:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+::placeholder{color:#777772;opacity:1}
+textarea{display:block;width:100%;resize:vertical;min-height:130px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.03);padding:16px}
+.phone{display:flex;gap:12px}
+select{flex:none;width:112px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:var(--soft);padding:10px 8px}
+[hidden]{display:none!important}
+.phone .code{flex:none;width:64px}
+.err{min-height:24px;margin-top:10px;color:#ffb4a0;font-size:14px}
+.go{margin-top:14px}
+.opts{display:grid;gap:12px}
+.opt{width:100%;text-align:left;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(0,0,0,.4);padding:15px 20px;color:#d2d2cd;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold);color:var(--white)}
+.opt[aria-pressed=true],.check:has(:checked){border-color:var(--gold);background:rgba(212,163,98,.1);color:var(--white)}
+.check{display:flex;gap:14px;cursor:pointer;font-size:15px;line-height:1.5}
+.check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold)}
+.check:focus-within{border-color:var(--gold-light)}
+
+.end{text-align:center}
+.mark{width:64px;height:64px;margin:0 auto;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:500 24px var(--head)}
+.end .start{justify-content:center}
+.end a:not(.btn){color:var(--gold-light)}
+.test{margin-top:28px;padding:14px 18px;border:1px dashed var(--gold);border-radius:12px;font-size:14px;color:var(--gold-light)}
+
+@media(max-width:900px){
+  .bg .photo{inset:0 0 auto;height:40vh;height:40svh}
+  .bg .photo::after{background:linear-gradient(0deg,#000,transparent 75%)}
+  main.is-welcome{align-items:flex-start;padding-top:36vh;padding-top:36svh}
+  main.is-question{align-items:flex-start;padding-top:32px}
+  .bg{position:absolute;height:100vh}
+  .eyebrow{letter-spacing:.14em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="photo"></div><div class="glow"></div></div>
+<main id="app"></main>
+<noscript><p style="padding:24px">Activa JavaScript para completar la solicitud.</p></noscript>
+
+<script>
+/* ───────── CONFIGURACIÓN ─────────
+   URL de la aplicación web de Google Apps Script (termina en /exec) que guarda
+   las respuestas en Google Sheets. Ver scripts/apps-script-bastidores.gs. Mientras esté vacía, el formulario
+   funciona en modo de prueba: NO guarda nada y lo avisa al terminar.
+   POST { id, answers, utm }  →  respuesta JSON { "persisted": true }        */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxTdCEv1mlYFUDZbz3fd6gHdNf84ejzQTtN-vDQR0ADUNs0MVsNkx-8jCotq2oPD0vMIQ/exec";
+const SUPPORT = "https://wa.me/573185389816?text=" + encodeURIComponent("Hola, tengo dudas sobre el evento de los Bastidores de Daniel Habif");
+
+const QUESTIONS = [
+  {id:"nombre", section:"Tus datos", type:"text", prompt:"¿Cuál es tu nombre completo?", placeholder:"Tu nombre", auto:"name"},
+  {id:"email", section:"Tus datos", type:"email", prompt:"Correo electrónico", placeholder:"tu@email.com", auto:"email"},
+  {id:"whatsapp", section:"Tus datos", type:"phone", prompt:"WhatsApp (con código de país)", help:"Ejemplo: +52 55 1234 5678", placeholder:"55 1234 5678"},
+  {id:"pais", section:"Tus datos", type:"text", prompt:"¿En qué país resides?", placeholder:"Tu país", auto:"country-name"},
+
+  {id:"invitacion", section:"Invitación y asistencia", type:"text", prompt:"¿A través de quién o de qué comunidad recibiste la invitación para asistir al lanzamiento?",
+    help:"Escribe el nombre de la comunidad en la que recibiste la invitación, por ejemplo, Mastermind Million o Mentoría Império Digital, o el nombre de la persona que te invitó.", placeholder:"Comunidad o persona"},
+  {id:"nivel_mentoria", section:"Invitación y asistencia", type:"choice", prompt:"Si eres alumna o alumno de la Mentoría Império Digital, ¿en qué nivel estás?",
+    options:["Bronce","Plata","Oro","Diamond","No soy de la Mentoría Império Digital"]},
+  {id:"asistencia", section:"Invitación y asistencia", type:"choice", prompt:"¿Confirmas que podrás asistir presencialmente los tres días del evento, el 18, 19 y 20 de enero de 2027, de 5:30 a 8:30 p. m. (hora de Ciudad de México)?",
+    options:["Sí, confirmo mi asistencia los tres días.","No, hay al menos un día en el que no podré asistir."]},
+  {id:"acompanante", section:"Invitación y asistencia", type:"choice", prompt:"¿Asistirás con un acompañante?",
+    help:"Selecciona «Sí» únicamente si ya tienes la certeza de que asistirás con un acompañante, como tu pareja, tu socio o un amigo de confianza.",
+    options:["Sí, asistiré con un acompañante.","No, asistiré solo/a.","Aún estoy por confirmarlo."]},
+  {id:"acompanante_nombre", section:"Invitación y asistencia", type:"text", optional:true, prompt:"Nombre completo de tu acompañante", placeholder:"Nombre de tu acompañante",
+    when:a => (a.acompanante || "").startsWith("Sí")},
+
+  {id:"vende_online", section:"Tu negocio", type:"choice", prompt:"¿Ya vendes tu producto o servicio en línea?", options:["Sí","Todavía no"]},
+  {id:"lanzamiento", section:"Tu negocio", type:"choice", prompt:"¿Ya hiciste un lanzamiento o tienes planeado hacerlo?",
+    options:["Sí, ya hice uno o más.","Todavía no, pero quiero hacerlo en los próximos 12 meses.","Por ahora no está en mis planes."]},
+  {id:"facturacion", section:"Tu negocio", type:"choice", prompt:"¿Cuál es tu facturación mensual promedio con la venta de tus productos? (USD)",
+    options:["Todavía no facturo","Menos de 1.000","De 1.000 a 5.000","De 5.000 a 20.000","De 20.000 a 50.000","Más de 50.000"]},
+  {id:"expectativa", section:"Tu negocio", type:"textarea", optional:true, prompt:"¿Qué te gustaría llevarte de esta experiencia?", placeholder:"Cuéntanos"},
+
+  {id:"acuerdos", section:"Acuerdos de participación", type:"checks", prompt:"Acuerdos de participación",
+    help:"Bastidores de un lanzamiento con Daniel Habif es una experiencia pensada para observar con atención y aprender de cerca. Para cuidar el trabajo del equipo y la experiencia de todas las personas presentes, te pedimos confirmar lo siguiente:",
+    options:[
+      "Entiendo que es una experiencia de observación, no de participación, y seguiré en todo momento las indicaciones del equipo dentro del foro.",
+      "Entiendo que está prohibido grabar o transmitir cualquier parte del evento.",
+      "Entiendo que, para respetar el trabajo y la privacidad de Daniel Habif y sus invitados, no habrá fotografías con ellos, firma de libros ni ningún tipo de meet and greet durante el evento.",
+      "Entiendo que el lanzamiento se transmite en vivo y autorizo que mi imagen pueda aparecer durante la transmisión.",
+      "Sé que el traslado, el hospedaje y la alimentación fuera del evento corren por mi cuenta.",
+      "Si asisto con acompañante, me hago responsable de que también conozca y respete estos acuerdos.",
+      "Autorizo que el equipo me contacte por WhatsApp y correo sobre esta solicitud."]}
+];
+
+const COUNTRIES = [["México","+52","🇲🇽"],["Colombia","+57","🇨🇴"],["Argentina","+54","🇦🇷"],["Perú","+51","🇵🇪"],["Ecuador","+593","🇪🇨"],["Bolivia","+591","🇧🇴"],["Estados Unidos","+1","🇺🇸"],["Chile","+56","🇨🇱"],["España","+34","🇪🇸"],["República Dominicana","+1","🇩🇴"],["Venezuela","+58","🇻🇪"],["Panamá","+507","🇵🇦"],["Costa Rica","+506","🇨🇷"],["Guatemala","+502","🇬🇹"],["Uruguay","+598","🇺🇾"],["Paraguay","+595","🇵🇾"],["Honduras","+504","🇭🇳"],["El Salvador","+503","🇸🇻"],["Nicaragua","+505","🇳🇮"],["Brasil","+55","🇧🇷"]];
+
+const app = document.getElementById("app");
+const KEY = "bastidores-aplica";
+const params = new URLSearchParams(location.search);
+const utm = {source:params.get("utm_source"), medium:params.get("utm_medium"), campaign:params.get("utm_campaign")};
+
+// Las respuestas sobreviven a una recarga, solo en esta pestaña.
+let answers = {}, phone = {country:"México", code:"", number:""}, step = -1;
+let requestId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10); // evita filas duplicadas al reintentar
+try { const s = JSON.parse(sessionStorage.getItem(KEY)); if (s) ({answers, phone, step, requestId = requestId} = s); } catch {}
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({answers, phone, step, requestId})); } catch {} };
+const active = () => QUESTIONS.filter(q => !q.when || q.when(answers));
+
+function show(kind, html) {
+  app.className = "is-" + kind;
+  document.body.classList.toggle("asking", kind !== "welcome");
+  app.innerHTML = `<div class="view ${kind}">${html}</div>`;
+  scrollTo(0, 0);
+}
+function render() { step < 0 ? welcome() : question(); }
+
+function welcome() {
+  show("welcome", `<div>
+    <p class="eyebrow">Solicitud de asistencia presencial</p>
+    <h1>Bastidores de un lanzamiento con <span class="gold">Daniel Habif</span></h1>
+    <p class="lead">Durante tres jornadas vas a observar desde adentro cómo se prepara, se ejecuta y se analiza el lanzamiento digital de Daniel Habif. La experiencia es gratuita y los lugares son limitados.</p>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>18, 19 y 20 de enero de 2027 · 5:30 a 8:30 p. m. (hora de Ciudad de México)</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21.5s7-6.6 7-12A7 7 0 1 0 5 9.5c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>Ciudad de México</span></li>
+    </ul>
+    <p class="lead">La selección se hace por aplicación, tomando en cuenta el orden de llegada y la afinidad de cada perfil con el evento. Completa este formulario antes del 30 de diciembre y nuestro equipo se pondrá en contacto contigo si tu perfil es seleccionado.</p>
+    <div class="start"><button class="btn" id="start">Comenzar solicitud</button></div>
+  </div>`);
+  document.getElementById("start").onclick = () => { step = 0; save(); render(); };
+}
+
+function question() {
+  const list = active();
+  step = Math.min(step, list.length - 1);
+  const q = list[step], last = step === list.length - 1, value = answers[q.id];
+  const label = `aria-labelledby="q"${q.help ? ' aria-describedby="h"' : ""}`;
+  let field = "";
+  if (q.type === "text" || q.type === "email")
+    field = `<input class="line" id="f" type="${q.type}" ${label} placeholder="${q.placeholder}" autocomplete="${q.auto || "off"}" maxlength="200">`;
+  if (q.type === "textarea")
+    field = `<textarea id="f" ${label} placeholder="${q.placeholder}" maxlength="3000"></textarea>`;
+  if (q.type === "phone")
+    field = `<div class="phone"><select id="country" aria-label="Código de país">${COUNTRIES.map(c => `<option value="${c[0]}" title="${c[0]}">${c[2]} ${c[1]}</option>`).join("")}<option value="Otro">🌐 Otro</option></select>
+      <input class="line code" id="code" type="tel" aria-label="Escribe tu código de país" placeholder="+00" maxlength="5">
+      <input class="line" id="f" type="tel" ${label} placeholder="${q.placeholder}" autocomplete="tel-national" maxlength="20"></div>`;
+  if (q.type === "choice")
+    field = `<div class="opts" role="group" ${label}>${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="${value === o}">${o}</button>`).join("")}</div>`;
+  if (q.type === "checks")
+    field = `<div class="opts" role="group" ${label}>${q.options.map((o, i) => `<label class="opt check"><input type="checkbox" value="${i}" ${(value || []).includes(o) ? "checked" : ""}><span>${o}</span></label>`).join("")}</div>`;
+
+  show("question", `<form novalidate>
+    <div class="top"><button type="button" class="back" aria-label="Volver">←</button>
+      <div class="prog"><div class="bar"><i style="width:${(step + 1) / list.length * 100}%"></i></div>
+      <p class="meta"><b>${q.section}</b><span>Pregunta ${step + 1} de ${list.length}</span></p></div></div>
+    <h2 id="q" tabindex="-1">${q.prompt}</h2>
+    ${q.help ? `<p class="help" id="h">${q.help}</p>` : ""}
+    <div class="field">${field}</div>
+    ${q.type === "choice" ? "" : `<p class="err" id="err" role="alert"></p><button class="btn go">${last ? "Enviar solicitud" : "Continuar"}</button>${q.optional ? ' <span class="note" style="margin-left:14px">Opcional</span>' : ""}`}
+  </form>`);
+
+  const form = app.querySelector("form"), f = document.getElementById("f"), go = form.querySelector(".go");
+  const err = m => { document.getElementById("err").textContent = m; };
+  form.querySelector(".back").onclick = () => { step--; save(); render(); };
+
+  if (q.type === "choice") {
+    let picked = false;
+    form.onsubmit = e => e.preventDefault();
+    form.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      if (picked) return;
+      picked = true;
+      form.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+      setTimeout(() => next(q, q.options[b.dataset.i]), 180);
+    });
+    document.getElementById("q").focus({preventScroll:true});
+    return;
+  }
+
+  if (q.type === "checks") {
+    const boxes = [...form.querySelectorAll("input")];
+    const sync = () => { answers[q.id] = boxes.filter(b => b.checked).map(b => q.options[b.value]); go.disabled = boxes.some(b => !b.checked); save(); };
+    boxes.forEach(b => b.onchange = sync);
+    sync();
+    form.onsubmit = e => { e.preventDefault(); if (boxes.every(b => b.checked)) next(q, answers[q.id]); };
+    document.getElementById("q").focus({preventScroll:true});
+    return;
+  }
+
+  let read;
+  if (q.type === "phone") {
+    const country = document.getElementById("country"), code = document.getElementById("code");
+    country.value = phone.country; code.value = phone.code; f.value = phone.number;
+    const sync = () => { phone = {country:country.value, code:code.value, number:f.value}; code.hidden = country.value !== "Otro"; go.disabled = !f.value.trim() || (!code.hidden && !code.value.trim()); err(""); save(); };
+    country.onchange = sync; code.oninput = sync; f.oninput = sync; sync();
+    read = () => {
+      const dial = code.hidden ? COUNTRIES.find(c => c[0] === country.value)[1] : "+" + code.value.replace(/\D/g, "");
+      const n = f.value.trim(), digits = n.replace(/\D/g, "");
+      if (dial === "+") return err("Escribe tu código de país, por ejemplo +44.");
+      if (n.startsWith("+")) return err("Elige el código de país en la lista y escribe aquí solo el número.");
+      if (/[^\d\s().-]/.test(n) || digits.length < 6 || digits.length > 14) return err("Revisa tu número: parece incompleto o tiene caracteres no válidos.");
+      return dial + " " + n;
+    };
+  } else {
+    f.value = value || "";
+    const sync = () => { answers[q.id] = f.value; go.disabled = !q.optional && !f.value.trim(); err(""); save(); };
+    f.oninput = sync; sync();
+    read = () => {
+      const v = f.value.trim();
+      if (q.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return err("Revisa tu correo: debe tener el formato nombre@dominio.com.");
+      return v;
+    };
+  }
+  form.onsubmit = e => { e.preventDefault(); if (go.disabled) return; const v = read(); if (v !== undefined) next(q, v); };
+  f.focus({preventScroll:true});
+}
+
+function next(q, v) {
+  answers[q.id] = v;
+  if (step + 1 >= active().length) return submit();
+  step++; save(); render();
+}
+
+async function submit() {
+  show("end", `<p role="status">Enviando solicitud…</p>`);
+  // Solo se envían las preguntas que correspondían (p. ej. sin nombre de acompañante si no lleva).
+  const payload = Object.fromEntries(active().map(q => [q.id, answers[q.id] ?? ""]));
+  if (!ENDPOINT) { console.info("Modo de prueba, respuestas:", {answers:payload, utm}); return done(true); }
+  try {
+    // text/plain: Apps Script no responde a la verificación CORS que exige application/json.
+    const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({id:requestId, answers:payload, utm})});
+    const d = await r.json().catch(() => null);
+    r.ok && d?.persisted ? done(false) : failed();
+  } catch { failed(); }
+}
+
+function done(test) {
+  try { sessionStorage.removeItem(KEY); } catch {}
+  show("end", `<div class="mark" aria-hidden="true">✓</div><h1 tabindex="-1">¡Gracias por aplicar!</h1>
+    <p class="lead">Revisaremos tu solicitud y nuestro equipo se pondrá en contacto contigo si tu perfil es seleccionado.</p>
+    ${test ? '<p class="test">Modo de prueba: esta solicitud no se guardó. Falta conectar el destino de las respuestas.</p>' : ""}`);
+  app.querySelector("h1").focus();
+}
+
+function failed() {
+  show("end", `<div class="mark" aria-hidden="true">!</div><h1 tabindex="-1">No pudimos guardar tu solicitud</h1>
+    <p class="lead">Tus respuestas siguen aquí. Inténtalo de nuevo y, si vuelve a fallar, escríbenos por WhatsApp.</p>
+    <div class="start"><button class="btn" id="retry">Intentar de nuevo</button><a href="${SUPPORT}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></div>`);
+  document.getElementById("retry").onclick = submit;
+  app.querySelector("h1").focus();
+}
+
+render();
+</script>
+</body>
+</html>
