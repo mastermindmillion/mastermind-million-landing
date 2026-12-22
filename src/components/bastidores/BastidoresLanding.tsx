@@ -365,7 +365,7 @@ const faqs = [
   },
   {
     q: "¿Qué voy a vivir exactamente?",
-    a: "Acceso privado a los 3 días del lanzamiento con Daniel Habif.",
+    a: "Acceso privado a los 3 días del lanzamiento con Daniel Habif. Verás la estrategia detrás de cada clase, las decisiones que se toman en tiempo real y cómo opera el equipo cuando más de 100 mil personas están conectadas, para que te lleves qué funcionó, qué no y por qué.",
   },
   {
     q: "¿Cuántos cupos hay?",
