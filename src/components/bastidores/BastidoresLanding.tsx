@@ -10,7 +10,7 @@ import GlowCard from "../GlowCard";
 import WaveBand from "../WaveBand";
 import { IconCalendar, IconCheck, IconClock, IconPin } from "../icons";
 
-const CTA_URL = "https://whop.com/checkout/plan_uwV40eVyVOSH1";
+const CTA_URL = "https://mastermind-million.com/bastidores-aplicacion";
 const SPOTS = 60;
 const SUPPORT_URL =
   "https://wa.me/573185389816?text=Hola%2C%20tengo%20dudas%20sobre%20el%20evento%20de%20los%20Bastidores%20de%20Daniel%20Habif";
@@ -27,7 +27,7 @@ function WhatsAppIcon({ className = "" }: { className?: string }) {
 function CtaButton({
   className = "",
   delay = 0,
-  label = "Quiero mi cupo",
+  label = "Quiero aplicar",
 }: {
   className?: string;
   delay?: number;
@@ -36,8 +36,6 @@ function CtaButton({
   return (
     <motion.a
       href={CTA_URL}
-      target="_blank"
-      rel="noopener noreferrer"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
@@ -350,7 +348,7 @@ function ScarcitySection() {
             asignan por orden de confirmación.
           </p>
         </ScrollReveal>
-        <CtaButton delay={0.2} className="mt-10" label="Reservar mi cupo" />
+        <CtaButton delay={0.2} className="mt-10" />
       </div>
     </section>
   );
