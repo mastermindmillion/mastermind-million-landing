@@ -365,7 +365,7 @@ const faqs = [
   },
   {
     q: "¿Qué voy a vivir exactamente?",
-    a: "Acceso privado a los 3 días del lanzamiento con Daniel Habif, briefing en vivo antes y después de cada clase, y un debriefing de todo el lanzamiento.",
+    a: "Acceso privado a los 3 días del lanzamiento con Daniel Habif.",
   },
   {
     q: "¿Cuántos cupos hay?",
@@ -373,7 +373,7 @@ const faqs = [
   },
   {
     q: "¿Cómo reservo mi lugar?",
-    a: "Haz clic en “Quiero mi cupo” y completa tu inscripción en el checkout. Tu cupo queda confirmado al finalizar el pago.",
+    a: "Haz clic en “Quiero aplicar” y completa tu aplicación. El equipo revisará tu perfil.",
   },
 ];
 
