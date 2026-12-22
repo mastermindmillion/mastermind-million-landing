@@ -31,7 +31,7 @@ export default function DateVenueBadge({
           Cartagena
         </p>
         <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-          Colombia
+          Hotel Radisson · Colombia
         </p>
       </div>
     </ScrollReveal>
