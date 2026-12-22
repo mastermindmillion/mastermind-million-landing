@@ -7,7 +7,8 @@ import ParticlesBg from "../ParticlesBg";
 import SectionTitle from "../SectionTitle";
 import ScrollReveal from "../ScrollReveal";
 import GlowCard from "../GlowCard";
-import { IconCheck } from "../icons";
+import WaveBand from "../WaveBand";
+import { IconCalendar, IconCheck, IconClock, IconPin } from "../icons";
 
 const CTA_URL = "https://whop.com/checkout/plan_uwV40eVyVOSH1";
 const SPOTS = 60;
@@ -84,7 +85,7 @@ function Hero() {
           >
             <span className="h-px w-8 bg-gold/60" />
             <span>CDMX · 18, 19 y 20 de enero</span>
-            <span className="text-gold-light/70"><span className="hidden sm:inline">· </span>4:30 – 8:30 PM</span>
+            <span className="text-gold-light/70"><span className="hidden sm:inline">· </span>5:30 – 9:00 PM</span>
           </motion.div>
 
           <motion.h1
@@ -274,6 +275,50 @@ function AboutSection() {
   );
 }
 
+function IncludeSection() {
+  return (
+    <WaveBand className="z-10 px-6 py-20 md:py-28">
+      <div className="relative mx-auto max-w-6xl">
+        <ScrollReveal className="flex flex-col items-center gap-10 sm:flex-row sm:justify-center sm:gap-16">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <IconCalendar className="h-6 w-6 text-gold" />
+            <p className="font-heading text-3xl font-semibold leading-none text-ink md:text-4xl">
+              18, 19 y 20
+            </p>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+              de enero
+            </p>
+          </div>
+          <div className="h-px w-16 bg-gold/30 sm:h-16 sm:w-px" />
+          <div className="flex flex-col items-center gap-3 text-center">
+            <IconClock className="h-6 w-6 text-gold" />
+            <p className="font-heading text-3xl font-semibold leading-none text-ink md:text-4xl">
+              5:30 – 9:00 PM
+            </p>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+              hora CDMX
+            </p>
+          </div>
+          <div className="h-px w-16 bg-gold/30 sm:h-16 sm:w-px" />
+          <div className="flex flex-col items-center gap-3 text-center">
+            <IconPin className="h-6 w-6 text-gold" />
+            <p className="font-heading text-3xl font-semibold leading-none text-ink md:text-4xl">
+              CDMX
+            </p>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+              México
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="mt-12 text-center">
+          <CtaButton delay={0.2} />
+        </div>
+      </div>
+    </WaveBand>
+  );
+}
+
 function ScarcitySection() {
   return (
     <section className="noise-bg relative overflow-hidden border-b border-gold/10 bg-black-soft px-6 pt-32 pb-24 md:pt-40 md:pb-28">
@@ -318,7 +363,7 @@ const faqs = [
   },
   {
     q: "¿Dónde y cuándo es?",
-    a: "En Ciudad de México (CDMX), los días 18, 19 y 20 de enero. Cada día la llegada es a partir de las 4:30 pm y terminamos a las 8:30 pm (hora de CDMX).",
+    a: "En Ciudad de México (CDMX), los días 18, 19 y 20 de enero. Cada día la llegada es a partir de las 5:30 pm y terminamos a las 9:00 pm (hora de CDMX).",
   },
   {
     q: "¿Qué voy a vivir exactamente?",
@@ -433,6 +478,7 @@ export default function BastidoresLanding() {
       <main>
         <Hero />
         <WhySection />
+        <IncludeSection />
         <ScarcitySection />
         <AboutSection />
         <FAQSection />
