@@ -96,6 +96,20 @@ select{flex:none;width:112px;border:1px solid rgba(255,255,255,.2);border-radius
   .bg{position:absolute;height:100vh}
   .eyebrow{letter-spacing:.14em}
 }
+/* Portada centrada */
+.welcome>div{max-width:720px;margin:0 auto;text-align:center}
+.welcome .eyebrow,.welcome .start{justify-content:center}
+.welcome .eyebrow::after{content:"";width:32px;height:1px;background:var(--gold)}
+.welcome .lead{text-wrap:pretty;max-width:640px;margin-inline:auto}
+.welcome .facts li{justify-content:center;text-wrap:balance}
+@media(min-width:901px){
+  .bg .photo{left:0;background-position:50% 40%}
+  .bg .photo::after{background:linear-gradient(0deg,#000,rgba(0,0,0,.72) 45%,rgba(0,0,0,.6))}
+}
+@media(max-width:900px){
+  .welcome .eyebrow::before,.welcome .eyebrow::after{display:none}
+  .welcome .facts li{flex-direction:column;align-items:center;gap:6px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -123,7 +137,7 @@ const QUESTIONS = [
     help:"Escribe el nombre de la comunidad en la que recibiste la invitación, por ejemplo, Mastermind Million o Mentoría Império Digital, o el nombre de la persona que te invitó.", placeholder:"Comunidad o persona"},
   {id:"nivel_mentoria", section:"Invitación y asistencia", type:"choice", prompt:"Si eres alumna o alumno de la Mentoría Império Digital, ¿en qué nivel estás?",
     options:["Bronce","Plata","Oro","Diamond","No soy de la Mentoría Império Digital"]},
-  {id:"asistencia", section:"Invitación y asistencia", type:"choice", prompt:"¿Confirmas que podrás asistir presencialmente los tres días del evento, el 18, 19 y 20 de enero de 2027, de 5:30 a 8:30 p. m. (hora de Ciudad de México)?",
+  {id:"asistencia", section:"Invitación y asistencia", type:"choice", prompt:"¿Confirmas que podrás asistir presencialmente los tres días del evento, el 18, 19 y 20 de enero de 2027, de 5:30 a 8:30&nbsp;p.&nbsp;m. (hora de Ciudad de México)?",
     options:["Sí, confirmo mi asistencia los tres días.","No, hay al menos un día en el que no podré asistir."]},
   {id:"acompanante", section:"Invitación y asistencia", type:"choice", prompt:"¿Asistirás con un acompañante?",
     help:"Selecciona «Sí» únicamente si ya tienes la certeza de que asistirás con un acompañante, como tu pareja, tu socio o un amigo de confianza.",
@@ -178,7 +192,7 @@ function welcome() {
     <h1>Bastidores de un lanzamiento con <span class="gold">Daniel Habif</span></h1>
     <p class="lead">Durante tres jornadas vas a observar desde adentro cómo se prepara, se ejecuta y se analiza el lanzamiento digital de Daniel Habif. La experiencia es gratuita y los lugares son limitados.</p>
     <ul class="facts">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>18, 19 y 20 de enero de 2027 · 5:30 a 8:30 p. m. (hora de Ciudad de México)</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>18, 19 y 20 de enero de 2027 · 5:30 a 8:30&nbsp;p.&nbsp;m. (hora de Ciudad de México)</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21.5s7-6.6 7-12A7 7 0 1 0 5 9.5c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>Ciudad de México</span></li>
     </ul>
     <p class="lead">La selección se hace por aplicación, tomando en cuenta el orden de llegada y la afinidad de cada perfil con el evento. Completa este formulario antes del 30 de diciembre y nuestro equipo se pondrá en contacto contigo si tu perfil es seleccionado.</p>
