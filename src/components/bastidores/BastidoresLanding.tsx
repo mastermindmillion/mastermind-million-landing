@@ -6,9 +6,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import ParticlesBg from "../ParticlesBg";
 import SectionTitle from "../SectionTitle";
 import ScrollReveal from "../ScrollReveal";
-import WaveBand from "../WaveBand";
 import GlowCard from "../GlowCard";
-import { IconCalendar, IconCheck, IconClock, IconPin } from "../icons";
+import { IconCheck } from "../icons";
 
 const CTA_URL = "https://whop.com/checkout/plan_uwV40eVyVOSH1";
 const SPOTS = 60;
@@ -275,149 +274,6 @@ function AboutSection() {
   );
 }
 
-const dayFlow = [
-  { label: "Briefing", text: "Qué se va a hacer en la clase y con qué objetivo." },
-  { label: "Clase en vivo", text: "Observas la ejecución mientras ocurre, desde adentro." },
-  { label: "Briefing post-clase", text: "Lectura de lo que pasó y ajustes para el día siguiente." },
-];
-
-const includes = [
-  {
-    n: "01",
-    title: "Acceso privado a los 3 días del lanzamiento",
-    text: "Estarás presente durante el 18, 19 y 20 de enero en CDMX, con acceso a los espacios donde se ejecuta el lanzamiento.",
-  },
-  {
-    n: "02",
-    title: "Briefing en vivo antes y después de cada clase",
-    text: "Antes de cada clase entiendes qué se va a hacer y por qué. Después, analizas lo que pasó con los números y las reacciones frescas.",
-  },
-  {
-    n: "03",
-    title: "Debriefing de todo el lanzamiento",
-    text: "Un cierre completo para desarmar la estrategia de punta a punta y llevarte los aprendizajes aplicables a tu negocio.",
-  },
-];
-
-function IncludeSection() {
-  return (
-    <WaveBand className="z-10 px-6 py-28 md:py-36">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[1100px] overflow-hidden md:h-[760px]">
-        <Image
-          src="/bastidores/meet-greet.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[60%_40%] opacity-[0.42]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--white)] from-0% via-transparent via-25% to-[var(--white)] to-95%" />
-      </div>
-      <div className="relative mx-auto max-w-6xl">
-        <ScrollReveal className="text-center">
-          <h2 className="font-heading text-3xl font-medium leading-tight text-ink md:text-5xl">
-            ¿Qué incluye?
-          </h2>
-        </ScrollReveal>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
-          className="mt-14 grid gap-6 md:grid-cols-3"
-        >
-          {includes.map((item) => (
-            <motion.div
-              key={item.n}
-              variants={{
-                hidden: { opacity: 0, y: 24 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-              }}
-              className="rounded-2xl border border-gold/30 bg-white/70 p-8 shadow-[0_10px_40px_rgba(21,18,13,0.06)]"
-            >
-              <span className="gold-gradient-text font-heading text-4xl font-semibold">
-                {item.n}
-              </span>
-              <h3 className="mt-4 font-heading text-lg font-semibold leading-snug text-ink md:text-xl">
-                {item.title}
-              </h3>
-              <p className="mt-3 font-body text-sm leading-relaxed text-ink-muted md:text-base">
-                {item.text}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <div className="mx-auto mt-24 max-w-5xl">
-          <ScrollReveal className="text-center">
-            <p className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-              Así vivirás cada día
-            </p>
-          </ScrollReveal>
-
-          <div className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            <div className="pointer-events-none absolute top-6 right-[16%] left-[16%] hidden h-px bg-gradient-to-r from-gold/0 via-gold/50 to-gold/0 md:block" />
-            {dayFlow.map((step, i) => (
-              <ScrollReveal key={step.label} delay={i * 0.15} className="relative text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-white font-heading text-sm font-semibold text-gold-deep">
-                  {i + 1}
-                </div>
-                <h3 className="mt-5 font-heading text-lg font-semibold text-ink">
-                  {step.label}
-                </h3>
-                <p className="mx-auto mt-2 max-w-xs font-body text-sm text-ink-muted">
-                  {step.text}
-                </p>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-
-        <div className="mx-auto mt-24 h-px max-w-md bg-gold/25" />
-
-        <ScrollReveal
-          delay={0.1}
-          className="mt-16 flex flex-col items-center gap-10 sm:flex-row sm:justify-center sm:gap-16"
-        >
-          <div className="flex flex-col items-center gap-3 text-center">
-            <IconCalendar className="h-6 w-6 text-gold" />
-            <p className="font-heading text-3xl font-semibold leading-none text-ink md:text-4xl">
-              18, 19 y 20
-            </p>
-            <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-              de enero
-            </p>
-          </div>
-          <div className="h-px w-16 bg-gold/30 sm:h-16 sm:w-px" />
-          <div className="flex flex-col items-center gap-3 text-center">
-            <IconClock className="h-6 w-6 text-gold" />
-            <p className="font-heading text-3xl font-semibold leading-none text-ink md:text-4xl">
-              4:30 – 8:30 PM
-            </p>
-            <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-              hora CDMX
-            </p>
-          </div>
-          <div className="h-px w-16 bg-gold/30 sm:h-16 sm:w-px" />
-          <div className="flex flex-col items-center gap-3 text-center">
-            <IconPin className="h-6 w-6 text-gold" />
-            <p className="font-heading text-3xl font-semibold leading-none text-ink md:text-4xl">
-              CDMX
-            </p>
-            <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-              México
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="mt-12 text-center">
-          <CtaButton delay={0.2} />
-        </div>
-      </div>
-    </WaveBand>
-  );
-}
-
 function ScarcitySection() {
   return (
     <section className="noise-bg relative overflow-hidden border-b border-gold/10 bg-black-soft px-6 pt-32 pb-24 md:pt-40 md:pb-28">
@@ -577,7 +433,6 @@ export default function BastidoresLanding() {
       <main>
         <Hero />
         <WhySection />
-        <IncludeSection />
         <ScarcitySection />
         <AboutSection />
         <FAQSection />
