@@ -277,7 +277,7 @@ function AboutSection() {
 
 function IncludeSection() {
   return (
-    <WaveBand className="z-10 px-6 py-20 md:py-28">
+    <WaveBand className="z-10 px-6 py-20 md:py-28" topWave={false} bottomWave={false}>
       <div className="relative mx-auto max-w-6xl">
         <ScrollReveal className="flex flex-col items-center gap-10 sm:flex-row sm:justify-center sm:gap-16">
           <div className="flex flex-col items-center gap-3 text-center">
