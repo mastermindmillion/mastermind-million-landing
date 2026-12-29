@@ -531,7 +531,7 @@
 
   <div class="screen" data-screen="q" data-field="nombre" data-step="1">
     <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 1 de 8</div>
+      <div class="q-eyebrow">Pregunta 1 de 7</div>
       <div class="q-title">¿Cuál es tu nombre completo? <span class="req">*</span></div>
       <div class="q-sub">Como aparecerá en tu gafete de acceso.</div>
       <input type="text" class="q-input" id="nombre" placeholder="Escribe tu respuesta aquí" autocomplete="off">
@@ -546,7 +546,7 @@
 
   <div class="screen" data-screen="q" data-field="email" data-step="2">
     <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 2 de 8</div>
+      <div class="q-eyebrow">Pregunta 2 de 7</div>
       <div class="q-title">¿Cuál es tu correo electrónico? <span class="req">*</span></div>
       <div class="q-sub">Aquí enviaremos los detalles del encuentro.</div>
       <input type="email" class="q-input" id="email" placeholder="tu@correo.com" autocomplete="off">
@@ -561,7 +561,7 @@
 
   <div class="screen" data-screen="q" data-field="telefono" data-step="3">
     <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 3 de 8</div>
+      <div class="q-eyebrow">Pregunta 3 de 7</div>
       <div class="q-title">¿Cuál es tu WhatsApp? <span class="req">*</span></div>
       <div class="q-sub">Por aquí te compartiremos recordatorios importantes.</div>
       <div class="phone-row">
@@ -592,7 +592,7 @@
 
   <div class="screen" data-screen="q" data-field="pais" data-step="4">
     <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 4 de 8</div>
+      <div class="q-eyebrow">Pregunta 4 de 7</div>
       <div class="q-title">¿Desde qué país nos visitas? <span class="req">*</span></div>
       <select class="q-input q-select" id="pais">
         <option value="" disabled selected>Selecciona tu país</option>
@@ -621,7 +621,7 @@
 
   <div class="screen" data-screen="q" data-field="ciudad" data-step="5">
     <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 5 de 8</div>
+      <div class="q-eyebrow">Pregunta 5 de 7</div>
       <div class="q-title">¿Y desde qué ciudad? <span class="req">*</span></div>
       <input type="text" class="q-input" id="ciudad" placeholder="Ej. Bogotá" autocomplete="off">
       <div class="q-error" id="err-ciudad">Indica tu ciudad.</div>
@@ -633,28 +633,9 @@
     </div>
   </div>
 
-  <div class="screen" data-screen="q" data-field="acompanante" data-step="6">
+  <div class="screen" data-screen="q" data-field="dieta" data-step="6">
     <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 6 de 8</div>
-      <div class="q-title">¿Vienes con acompañante? <span class="req">*</span></div>
-      <div class="pill-grid" id="acompPills">
-        <label class="pill-opt"><input type="radio" name="acompanante" value="no"><span>No</span></label>
-        <label class="pill-opt"><input type="radio" name="acompanante" value="si"><span>Sí</span></label>
-      </div>
-      <div class="q-conditional" id="acompNombreWrap">
-        <input type="text" class="q-input" id="acompNombre" placeholder="Nombre completo de tu acompañante">
-      </div>
-      <div class="q-error" id="err-acompanante">Selecciona una opción.</div>
-      <div class="nav-row">
-        <button type="button" class="btn btn-ghost" data-action="back">Atrás</button>
-        <button type="button" class="btn btn-primary" data-action="next">Continuar</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="screen" data-screen="q" data-field="dieta" data-step="7">
-    <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 7 de 8</div>
+      <div class="q-eyebrow">Pregunta 6 de 7</div>
       <div class="q-title">¿Alguna restricción alimentaria o alergia? <span class="req">*</span></div>
       <div class="q-sub">Queremos cuidar cada detalle de tu experiencia.</div>
       <div class="pill-grid" id="dietaPills">
@@ -675,9 +656,9 @@
     </div>
   </div>
 
-  <div class="screen" data-screen="q" data-field="comentarios" data-step="8">
+  <div class="screen" data-screen="q" data-field="comentarios" data-step="7">
     <div class="screen-inner">
-      <div class="q-eyebrow">Pregunta 8 de 8</div>
+      <div class="q-eyebrow">Pregunta 7 de 7</div>
       <div class="q-title">¿Algo más que debamos saber?</div>
       <div class="q-sub">Movilidad reducida, requerimientos especiales, etc. (opcional)</div>
       <textarea class="q-input" id="comentarios" rows="3" placeholder="Escribe aquí, o continúa si no aplica"></textarea>
@@ -720,7 +701,7 @@ const screens = Array.from(document.querySelectorAll('.screen'));
 const progressFill = document.getElementById('progressFill');
 const stepCounter = document.getElementById('stepCounter');
 const logoFixed = document.getElementById('logoFixed');
-const totalQuestions = 8;
+const totalQuestions = 7;
 
 let currentIndex = 0;
 let hasSubmitted = false;
@@ -783,13 +764,6 @@ function validateField(field){
   if(field === 'ciudad'){
     valid = document.getElementById('ciudad').value.trim().length > 0;
   }
-  if(field === 'acompanante'){
-    const checked = document.querySelector('input[name="acompanante"]:checked');
-    valid = !!checked;
-    if(checked && checked.value === 'si'){
-      valid = document.getElementById('acompNombre').value.trim().length > 0;
-    }
-  }
   if(field === 'dieta'){
     valid = !!document.querySelector('input[name="dieta"]:checked');
   }
@@ -818,10 +792,6 @@ function collectCurrentField(){
       ? (document.getElementById('codigoPaisOtro').value.trim() ? document.getElementById('codigoPaisOtro').value.trim() + ' ' : '')
       : code + ' ';
     data.telefono = "'" + codePrefix + document.getElementById('telefono').value.trim();
-  } else if(field === 'acompanante'){
-    const checked = document.querySelector('input[name="acompanante"]:checked');
-    data.acompanante = checked ? checked.value : '';
-    data.acompananteNombre = checked && checked.value === 'si' ? document.getElementById('acompNombre').value.trim() : '';
   } else {
     const el = document.getElementById(field);
     if(el) data[field] = el.value.trim();
@@ -881,19 +851,6 @@ document.querySelectorAll('input[name="dieta"]').forEach(r => {
       wrap.classList.remove('open');
     }
     document.getElementById('err-dieta').classList.remove('show');
-  });
-});
-
-document.querySelectorAll('input[name="acompanante"]').forEach(r => {
-  r.addEventListener('change', () => {
-    const wrap = document.getElementById('acompNombreWrap');
-    if(r.value === 'si'){
-      wrap.classList.add('open');
-      setTimeout(()=> document.getElementById('acompNombre').focus(), 350);
-    } else {
-      wrap.classList.remove('open');
-    }
-    document.getElementById('err-acompanante').classList.remove('show');
   });
 });
 
